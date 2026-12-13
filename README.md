@@ -1,33 +1,27 @@
+# freeDiameter
+
 freeDiameter is an implementation of the Diameter protocol.
 
 Diameter is a protocol designed to carry Authentication, Authorization and
-Accounting (AAA) payload. It is an evolution of the RADIUS protocol (as the 
-name suggests).
+Accounting (AAA) payloads. It is an evolution of the RADIUS protocol.
 
 Diameter is an extensible protocol. RFC 6733 specifies the Diameter base
-protocol, superseding RFC 3588, while other documents define
-the additional protocol support for specific applications. Such applications include 
-for example Network Access Servers (RFC4005), EAP (RFC4072), ...
+protocol, superseding RFC 3588. Other documents define support for specific
+applications, such as Network Access Servers (RFC 4005) and EAP (RFC 4072).
 
+## Components
 
-The implementation consists in several components:
- - libfdproto : this shared library provides the functions to manipulate Diameter
-      messages and dictionary. This library is meant to be re-used by other projects
-      that would require parsing or manipulating Diameter messages.
-      
- - libfdcore : this shared library contains the core of the framework. It establishes 
-      the network connections with other Diameter peers and performs the tasks described 
-      in Diameter Base Protocol, such as watchdogs, basic routing, ... It also handles 
-      the loading of extensions (see below).
-      
- - freeDiameterd : this simple daemon parses the command line and initializes the
-      freeDiameter framework. Use it for your Diameter server & agent components.
-      In case of Diameter clients, you probably will prefer linking the libfdcore 
-      directly with your client application that must be made Diameter-aware.
-      
- - extensions : the extensions provide the mean to augment the features of the
-      freeDiameterd framework. Extensions can provide the handling of a Diameter 
-      server application, but also advanced routing features, peer management, etc.
+- **libfdproto** provides functions for manipulating Diameter messages and
+  dictionaries. Other projects can reuse it to parse or manipulate Diameter
+  messages.
+- **libfdcore** contains the core framework. It establishes connections with
+  other Diameter peers, performs base protocol tasks such as watchdogs and basic
+  routing, and loads extensions.
+- **freeDiameterd** parses the command line and initializes the framework for
+  Diameter servers and agents. Diameter clients can instead link libfdcore
+  directly with a Diameter-aware client application.
+- **Extensions** augment the framework with Diameter server applications,
+  advanced routing, peer management and other features.
 
 ## Build and test
 
@@ -48,14 +42,18 @@ The multi-peer test harness requires Python 3.6 or newer. This build does not
 create a deployment configuration; see the
 [getting-started guide](doc/getting-started.md) before running the daemon.
 
-Start with the documentation index in doc/README.md. See INSTALL for build
-instructions, and contrib/README for the status of contributed material.
-Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
+## Documentation and contributions
 
-freeDiameter was previously known as the "waaad" project (WIDE AAA Daemon)
+Start with the [documentation index](doc/README.md). See [INSTALL](INSTALL) for
+build instructions, and [contrib/README](contrib/README) for the status of
+contributed material. Contributions are welcome; see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
-This project is not related to the "freediameter" project from Sun on sourceforge.
+## History and license
+
+freeDiameter was previously known as the "waaad" project (WIDE AAA Daemon).
+It is not related to the "freediameter" project from Sun on SourceForge.
 
 Author: Sebastien Decugis.
 
-See LICENSE file for legal information on this software.
+See [LICENSE](LICENSE) for legal information on this software.
