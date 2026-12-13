@@ -93,6 +93,15 @@ libraries listed in the platform-specific installation instructions. Tests are
 registered through CTest; use a focused test when possible and run the test
 suite for broader changes.
 
+Some tests require optional dependencies, services, or host capabilities that
+may not be available locally. Before skipping them, check the
+[container guide](../../contrib/containers/README) for a documented workflow
+and use it when it covers the test. Run
+[Debian package validation](../../tests/package_validation.sh) as root inside a
+disposable container; it installs packages and must not be run directly on the
+host. If no suitable container workflow is available, report the missing
+prerequisite and leave the test explicitly unverified.
+
 Extensions are configurable. Check `extensions/CMakeLists.txt` for each
 extension's `BUILD_*` option and use `ALL_EXTENSIONS` when a change needs all
 extensions built. Enable any optional extension-specific test prerequisites
