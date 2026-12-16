@@ -47,3 +47,8 @@ Published security advisories are listed on the
 Each advisory states the affected and patched versions, and the notes of each
 [release](https://github.com/freeDiameter/freeDiameter/releases) list the
 advisories fixed in it.
+
+The pre-authentication grouped-AVP recursion denial of service fixed in
+freeDiameter 2.0.0 is documented in
+[GHSA-pjfm-x3gv-ccmq](https://github.com/freeDiameter/freeDiameter/security/advisories/GHSA-pjfm-x3gv-ccmq)
+and its [CVE-2026-154164 record](https://www.cve.org/CVERecord?id=CVE-2026-154164).

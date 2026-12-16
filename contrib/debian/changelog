@@ -59,7 +59,8 @@ freediameter (2.0.0) RELEASED; urgency=low
     - The library API/SONAME version changed from 7 to 13. Applications and
       extensions linked against the old libraries require matching old
       libraries or a rebuild against the new libraries.
-    - Grouped AVP parsing now limits nesting depth to prevent stack exhaustion.
+    - Grouped AVP parsing now limits nesting depth to prevent stack exhaustion
+      (CVE-2026-154164).
     - Building requires Bison 3.0 or later.
   * Security and robustness:
     - Fix SQL injection and a heap overflow in DiamEAP user lookup, and a
