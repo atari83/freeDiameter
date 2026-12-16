@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
 	monotonic_seconds = 0;
 	CHECK(ETIMEDOUT, cnx_move_late_events(&conn, NULL, NULL));
 	CHECK(5, move_calls);
-	CHECK(5, monotonic_seconds);
+	CHECK((time_t)5, monotonic_seconds);
 
 	move_calls = 0;
 	clock_error = EIO;
